@@ -1,0 +1,202 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: 'Inter', system-ui, sans-serif;
+  --font-display: 'Poppins', system-ui, sans-serif;
+
+  --color-primary: #2563EB;
+  --color-primary-hover: #1D4ED8;
+  --color-primary-light: #EFF6FF;
+  
+  --color-secondary: #FFFFFF;
+  --color-background: #F8FAFC;
+  --color-background-alt: #F1F5F9;
+  
+  --color-text-primary: #0F172A;
+  --color-text-secondary: #475569;
+  --color-text-muted: #94A3B8;
+  
+  --color-border: #E2E8F0;
+  --color-border-light: #F1F5F9;
+  
+  --color-success: #22C55E;
+  --color-success-light: #DCFCE7;
+  
+  --color-danger: #EF4444;
+  --color-danger-light: #FEE2E2;
+  
+  --color-warning: #F59E0B;
+  --color-warning-light: #FEF3C7;
+
+  --color-info: #3B82F6;
+  --color-info-light: #DBEAFE;
+
+  /* Custom shadows for SaaS feel */
+  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.05), 0 2px 4px -2px rgb(0 0 0 / 0.05);
+  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.05), 0 4px 6px -4px rgb(0 0 0 / 0.05);
+  --shadow-sidebar: 4px 0 24px rgba(0, 0, 0, 0.02);
+
+  /* Border Radius */
+  --radius-md: 0.625rem; /* 10px */
+  --radius-lg: 0.75rem;  /* 12px */
+  --radius-xl: 1rem;     /* 16px */
+
+  /* Animations */
+  --animate-shimmer: shimmer 2s infinite linear;
+  --animate-slide-in-right: slideInRight 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  --animate-fade-in: fadeIn 0.2s ease-out;
+
+  @keyframes shimmer {
+    0% { background-position: -1000px 0; }
+    100% { background-position: 1000px 0; }
+  }
+  @keyframes slideInRight {
+    0% { transform: translateX(100%); opacity: 0; }
+    100% { transform: translateX(0); opacity: 1; }
+  }
+  @keyframes fadeIn {
+    0% { opacity: 0; }
+    100% { opacity: 1; }
+  }
+}
+
+/* Dark Mode Variables */
+.dark {
+  --color-secondary: #1E293B;
+  --color-background: #0F172A;
+  --color-background-alt: #1E293B;
+  
+  --color-text-primary: #F8FAFC;
+  --color-text-secondary: #94A3B8;
+  --color-text-muted: #64748B;
+  
+  --color-border: #334155;
+  --color-border-light: #1E293B;
+}
+
+@layer base {
+  body {
+    @apply bg-background text-text-primary font-sans antialiased transition-colors duration-200;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display tracking-tight;
+  }
+
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: var(--color-border); border-radius: 10px; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--color-text-muted); }
+  
+  .dark ::-webkit-scrollbar-thumb { background: #334155; }
+  .dark ::-webkit-scrollbar-thumb:hover { background: #475569; }
+}
+
+@layer components {
+  .page-title {
+    @apply text-[32px] font-bold text-text-primary leading-tight font-display tracking-tight;
+  }
+  
+  .page-subtitle {
+    @apply text-[14px] text-text-secondary mt-1;
+  }
+
+  .section-title {
+    @apply text-[24px] font-semibold text-text-primary font-display tracking-tight;
+  }
+
+  .card-title {
+    @apply text-[18px] font-medium text-text-primary font-display;
+  }
+
+  .card {
+    @apply bg-secondary rounded-xl shadow-sm border border-border p-5 lg:p-6 transition-all duration-200 hover:shadow-md;
+  }
+
+  .btn-primary {
+    @apply flex items-center justify-center gap-2 bg-primary hover:bg-primary-hover text-white text-[14px] font-medium px-4 py-2.5 rounded-md transition-all active:scale-95 shadow-sm hover:shadow-md cursor-pointer;
+  }
+
+  .btn-secondary {
+    @apply flex items-center justify-center gap-2 bg-secondary border-border border hover:bg-background-alt text-text-primary text-[14px] font-medium px-4 py-2.5 rounded-md transition-all active:scale-95 cursor-pointer;
+  }
+
+  .btn-icon {
+    @apply p-2 rounded-lg text-text-secondary hover:bg-background-alt hover:text-text-primary transition-colors cursor-pointer;
+  }
+
+  .input {
+    @apply w-full bg-background border border-border text-text-primary text-[14px] rounded-lg px-3.5 py-2.5 focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all placeholder:text-text-muted;
+  }
+
+  .select {
+    @apply w-full bg-background border border-border text-text-primary text-[14px] rounded-lg px-3.5 py-2.5 focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all placeholder:text-text-muted appearance-none bg-no-repeat pr-10;
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%236b7280' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3e%3c/svg%3e");
+    background-position: right 0.5rem center;
+    background-size: 1.5em 1.5em;
+  }
+
+  .textarea {
+    @apply w-full bg-background border border-border text-text-primary text-[14px] rounded-lg px-3.5 py-2.5 focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all placeholder:text-text-muted min-h-[80px] resize-y;
+  }
+
+  .label {
+    @apply block text-[14px] font-medium text-text-secondary mb-1.5;
+  }
+
+  .table-container {
+    @apply w-full overflow-x-auto rounded-lg border border-border bg-secondary;
+  }
+
+  .table {
+    @apply w-full text-left border-collapse text-[14px];
+  }
+
+  .table th {
+    @apply font-semibold text-text-secondary border-b border-border bg-background-alt px-4 py-3 whitespace-nowrap sticky top-0 z-10;
+  }
+
+  .table td {
+    @apply border-b border-border px-4 py-3.5 align-middle bg-secondary transition-colors;
+  }
+
+  .table tbody tr:hover td {
+    @apply bg-background/50;
+  }
+  
+  .table tbody tr:last-child td {
+    @apply border-0;
+  }
+
+  /* Sidebar Links */
+  .sidebar-link {
+    @apply flex items-center gap-3 px-3 py-2.5 rounded-md text-[14px] font-medium text-text-secondary hover:bg-background-alt hover:text-text-primary transition-all cursor-pointer;
+  }
+
+  .sidebar-link-active {
+    @apply flex items-center gap-3 px-3 py-2.5 rounded-md text-[14px] font-medium text-primary bg-primary-light transition-all cursor-pointer relative shadow-sm;
+  }
+  
+  .sidebar-group-title {
+    @apply px-3 py-2 text-[11px] font-semibold text-text-muted uppercase tracking-wider mt-4 mb-1;
+  }
+  
+  /* Kanban styles */
+  .kanban-board {
+    @apply flex gap-4 overflow-x-auto pb-4 items-start min-h-[500px];
+  }
+  
+  .kanban-col {
+    @apply flex-shrink-0 w-[320px] bg-background-alt rounded-xl p-3 flex flex-col gap-3 max-h-[calc(100vh-200px)] overflow-y-auto;
+  }
+  
+  /* Drawer */
+  .drawer-overlay {
+    @apply fixed inset-0 bg-black/50 z-50 animate-fade-in;
+  }
+  
+  .drawer-content {
+    @apply fixed top-0 right-0 h-full w-full max-w-md bg-secondary shadow-lg z-50 flex flex-col animate-slide-in-right border-l border-border;
+  }
+}
